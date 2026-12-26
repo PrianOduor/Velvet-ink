@@ -1,0 +1,242 @@
+
+/* =========================================
+   VELVET INK — SETTINGS
+========================================= */
+
+.settings-page {
+    padding: 30px;
+    color: #edf2ff;
+}
+
+.settings-heading {
+    margin-bottom: 28px;
+}
+
+.settings-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.settings-heading p {
+    color: #aab8d1;
+}
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.settings-navigation,
+.settings-panel {
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(190,210,255,.15);
+    border-radius: 18px;
+}
+
+.settings-navigation {
+    padding: 12px;
+    position: sticky;
+    top: 20px;
+}
+
+.settings-nav-button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 5px;
+    text-align: left;
+    color: #b9c8df;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.settings-nav-button.active,
+.settings-nav-button:hover {
+    background: rgba(169,197,232,.14);
+    color: #e8f1ff;
+}
+
+.settings-panel {
+    padding: 26px;
+    min-height: 350px;
+}
+
+.settings-section {
+    display: none;
+}
+
+.settings-section.active {
+    display: block;
+}
+
+.settings-section h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.settings-description {
+    color: #aab8d1;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.settings-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.settings-field.full {
+    grid-column: 1 / -1;
+}
+
+.settings-field label {
+    color: #c4d2e9;
+    font-size: 13px;
+}
+
+.settings-field input,
+.settings-field select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid rgba(190,210,255,.2);
+    border-radius: 10px;
+    background: #101a2d;
+    color: #edf2ff;
+    outline: none;
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+    border-color: #a9c5e8;
+}
+
+.settings-action {
+    display: inline-block;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a9c5e8, #c7b5e8);
+    color: #17213b;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.settings-action:hover {
+    transform: translateY(-2px);
+}
+
+.settings-action.secondary {
+    color: #dce8fb;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(190,210,255,.2);
+}
+
+.settings-action.danger {
+    color: #ffd8df;
+    background: rgba(180,65,90,.18);
+    border: 1px solid rgba(230,120,145,.3);
+}
+
+.settings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.settings-option {
+    padding: 17px;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(190,210,255,.12);
+}
+
+.settings-option strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.settings-option p {
+    color: #aab8d1;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.settings-message {
+    display: none;
+    margin-top: 17px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(130,190,160,.12);
+    color: #c7f0d8;
+    font-size: 13px;
+}
+
+.settings-message.active {
+    display: block;
+}
+
+.settings-backup-note {
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: rgba(169,197,232,.08);
+    color: #b9c8df;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 5px;
+    }
+
+    .settings-nav-button {
+        min-width: max-content;
+        width: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .settings-page {
+        padding: 18px;
+    }
+
+    .settings-form {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-field.full {
+        grid-column: auto;
+    }
+
+    .settings-panel {
+        padding: 19px;
+    }
+}

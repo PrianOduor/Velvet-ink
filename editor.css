@@ -1,0 +1,481 @@
+
+/* =========================================
+   VELVET INK — PROFESSIONAL WRITING STUDIO
+========================================= */
+
+#writing-studio-content {
+    width: 100%;
+}
+
+.editor-workspace {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 18px;
+    min-height: 750px;
+    align-items: stretch;
+}
+
+.editor-sidebar,
+.editor-main,
+.editor-details {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+}
+
+.editor-sidebar {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.editor-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.editor-sidebar-header h3,
+.editor-details h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.editor-add-chapter {
+    width: 32px;
+    height: 32px;
+    background: rgba(169,197,232,.13);
+    border: 1px solid var(--glass-border);
+    color: var(--powder);
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+.chapter-search {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255,255,255,.04);
+    color: var(--white);
+    outline: none;
+    font-size: 11px;
+}
+
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    max-height: 520px;
+}
+
+.chapter-item {
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,.025);
+    cursor: pointer;
+    transition: .25s;
+}
+
+.chapter-item:hover,
+.chapter-item.active {
+    background: rgba(169,197,232,.12);
+    border-color: rgba(169,197,232,.25);
+}
+
+.chapter-item strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--white);
+}
+
+.chapter-item span {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.chapter-completed {
+    color: var(--success) !important;
+}
+
+.editor-sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* MAIN EDITOR */
+
+.editor-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.editor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.editor-book-info h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.editor-book-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.editor-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.editor-action {
+    background: rgba(169,197,232,.08);
+    border: 1px solid var(--glass-border);
+    color: var(--silver);
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 10px;
+    transition: .2s;
+}
+
+.editor-action:hover {
+    background: rgba(169,197,232,.18);
+    color: white;
+}
+
+.editor-action.save-button {
+    background: linear-gradient(120deg,#a9c5e8,#c7b9e5);
+    color: #111a30;
+    border: none;
+}
+
+.editor-status {
+    font-size: 9px;
+    color: var(--success);
+    min-width: 65px;
+}
+
+/* CHAPTER TITLE */
+
+.editor-chapter-heading {
+    padding: 32px 8% 15px;
+}
+
+.editor-chapter-heading input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 500;
+}
+
+.editor-chapter-heading input::placeholder {
+    color: var(--muted);
+}
+
+.editor-chapter-subtitle {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* FORMATTING TOOLBAR */
+
+.editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 8%;
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.editor-toolbar button,
+.editor-toolbar select {
+    background: rgba(255,255,255,.04);
+    border: 1px solid transparent;
+    color: var(--silver);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.editor-toolbar button:hover {
+    background: rgba(169,197,232,.15);
+    color: white;
+}
+
+.editor-toolbar select {
+    outline: none;
+}
+
+.editor-toolbar select option {
+    background: var(--deep-navy);
+    color: var(--white);
+}
+
+.toolbar-divider {
+    height: 22px;
+    width: 1px;
+    background: var(--glass-border);
+    margin: 0 5px;
+}
+
+/* WRITING CANVAS */
+
+.editor-writing-area {
+    flex: 1;
+    padding: 35px 10%;
+    min-height: 450px;
+}
+
+.writing-canvas {
+    width: 100%;
+    min-height: 430px;
+    outline: none;
+    color: var(--ice);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.writing-canvas:empty::before {
+    content: "Your story begins here... Let your imagination take the lead.";
+    color: #687a98;
+    pointer-events: none;
+}
+
+.writing-canvas p {
+    margin-bottom: 18px;
+}
+
+.writing-canvas h2,
+.writing-canvas h3 {
+    font-family: var(--serif);
+    margin: 20px 0;
+}
+
+.writing-canvas blockquote {
+    border-left: 3px solid var(--powder);
+    padding-left: 18px;
+    margin: 20px 0;
+    color: #a9c5e8;
+    font-style: italic;
+}
+
+.writing-canvas:focus {
+    outline: none;
+}
+
+/* EDITOR FOOTER */
+
+.editor-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 22px;
+    border-top: 1px solid var(--glass-border);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.editor-counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.editor-counters strong {
+    color: var(--powder);
+    font-weight: 500;
+}
+
+/* CHAPTER DETAILS */
+
+.editor-details {
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.editor-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.editor-details label {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin: 15px 0 7px;
+}
+
+.editor-details textarea,
+.editor-details input {
+    width: 100%;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 11px;
+}
+
+.editor-details textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.editor-details input[type="number"] {
+    max-width: 130px;
+}
+
+.editor-tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.editor-tools-row button {
+    padding: 9px 12px;
+    background: rgba(169,197,232,.08);
+    border: 1px solid var(--glass-border);
+    color: var(--silver);
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+/* FOCUS MODE */
+
+body.focus-mode .sidebar,
+body.focus-mode .topbar,
+body.focus-mode .editor-sidebar,
+body.focus-mode .editor-details,
+body.focus-mode .editor-top,
+body.focus-mode .editor-footer,
+body.focus-mode .page-title {
+    display: none !important;
+}
+
+body.focus-mode .main-content {
+    width: 100%;
+    margin: 0;
+}
+
+body.focus-mode .page-container {
+    max-width: 1050px;
+    padding-top: 25px;
+}
+
+body.focus-mode .editor-workspace {
+    display: block;
+}
+
+body.focus-mode .editor-main {
+    min-height: 95vh;
+}
+
+body.focus-mode .editor-writing-area {
+    padding: 60px 12%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .editor-workspace {
+        grid-template-columns: 200px minmax(0,1fr);
+    }
+
+    .editor-writing-area {
+        padding: 30px 7%;
+    }
+}
+
+@media(max-width:750px) {
+    .editor-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-sidebar {
+        max-height: 260px;
+    }
+
+    .chapter-list {
+        max-height: 130px;
+    }
+
+    .editor-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .editor-chapter-heading {
+        padding: 25px 20px 15px;
+    }
+
+    .editor-chapter-heading input {
+        font-size: 29px;
+    }
+
+    .editor-toolbar {
+        padding: 12px;
+    }
+
+    .editor-writing-area {
+        padding: 25px 20px;
+    }
+
+    .writing-canvas {
+        font-size: 17px;
+    }
+
+    .editor-footer {
+        flex-direction: column;
+    }
+}
+
+@media(max-width:450px) {
+    .editor-actions {
+        width: 100%;
+    }
+
+    .editor-action {
+        flex: 1;
+    }
+
+    .editor-counters {
+        gap: 10px;
+    }
+}
